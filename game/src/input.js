@@ -86,5 +86,18 @@ export function createInput(canvas) {
     return phase === 'sliding' && (input.sweepKey || input.mouseDown);
   };
 
+  // Forget any button held before the current phase began. A mouse held over
+  // from sweeping (sliding), from the click that started the match, or from
+  // the click that advanced past an end summary must NOT start a power charge
+  // in the aim phase: without this, releasing that stale hold throws the next
+  // stone the moment the player lets go. Call it on every transition into
+  // 'aim'; a fresh mousedown after the transition charges normally.
+  input.clearMouse = function clearMouse() {
+    input.mouseDown = false;
+    input.charging = false;
+    input.power = 0;
+    input.releasedShot = null;
+  };
+
   return input;
 }

@@ -323,7 +323,10 @@ function drawHud(ctx, state) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 24px sans-serif';
-  ctx.fillText(`END ${state.end} / ${state.endsTotal}`, 520, 35);
+  // A tied match plays one extra end past the scheduled total; call it what it
+  // is instead of "END 9 / 8".
+  const endLabel = state.end > state.endsTotal ? 'EXTRA END' : `END ${state.end} / ${state.endsTotal}`;
+  ctx.fillText(endLabel, 520, 35);
   const hammerTeam = TEAMS[state.hammer];
   ctx.fillStyle = hammerTeam.colour;
   ctx.font = 'bold 22px sans-serif';

@@ -88,6 +88,9 @@ function startEnd(endNumber) {
   game.phase = 'aim';
   game.throwingTeam = game.order[0];
   game.aiThink = DEMO ? 0.4 : 0.9;
+  // A button held over from the title click or the end-summary click must not
+  // start charging the first stone of this end (see input.clearMouse).
+  input.clearMouse();
   setMessage('', '');
 }
 
@@ -157,6 +160,9 @@ function resolveShot() {
   game.phase = 'aim';
   game.aiThink = DEMO ? 0.4 : 0.9;
   game.aiShot = null;
+  // A button still held from sweeping the stone that just stopped must not
+  // start charging the next stone (see input.clearMouse).
+  input.clearMouse();
 }
 
 function endEnd() {
